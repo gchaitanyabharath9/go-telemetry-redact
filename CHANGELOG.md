@@ -6,6 +6,8 @@ uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-26
+
 ### Added
 
 - `otelscrub`: `Config.GitHubTokens` (off in `DefaultConfig`) replaces GitHub
