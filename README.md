@@ -7,7 +7,7 @@ Redact secrets from log lines, JSON logs and span attributes, and run a small mu
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/gchaitanyabharath9/go-telemetry-redact/badge)](https://securityscorecards.dev/viewer/?uri=github.com/gchaitanyabharath9/go-telemetry-redact)
 
-Version 0.2.0 (changes since then are listed under Unreleased in `CHANGELOG.md`). Standard library only, no third-party dependencies. Go 1.22 or later.
+Version 0.4.0 (unreleased changes are listed in `CHANGELOG.md`). Standard library only, no third-party dependencies. Go 1.22 or later.
 
 ## Install
 
@@ -89,6 +89,7 @@ Replaces sensitive values with `[REDACTED]`:
 | Auth scheme kept | `Authorization: Basic dXNlcjpwYXNz` | `Authorization: Basic [REDACTED]` |
 | Bearer token (8+ chars) | `bearer eyJhbGciOi...` | `bearer [REDACTED]` |
 | AWS access key id | `AKIAIOSFODNN7EXAMPLE` | `[REDACTED]` |
+| GitHub token (off by default; set `Config.GitHubTokens`) | `ghp_` followed by 36 characters | `[REDACTED]` |
 | E-mail address | `jane@example.com` | `[REDACTED]` |
 | PEM private-key body (also with escaped `\n`, and a truncated block to the end) | `-----BEGIN PRIVATE KEY-----\nMIIE...\n-----END PRIVATE KEY-----` | `-----BEGIN PRIVATE KEY-----\n[REDACTED]\n-----END PRIVATE KEY-----` |
 
