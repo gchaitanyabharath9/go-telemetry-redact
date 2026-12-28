@@ -7,7 +7,7 @@ Redact secrets from log lines, JSON logs and span attributes, and run a small mu
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/gchaitanyabharath9/go-telemetry-redact/badge)](https://securityscorecards.dev/viewer/?uri=github.com/gchaitanyabharath9/go-telemetry-redact)
 
-Version 0.4.0 (unreleased changes are listed in `CHANGELOG.md`). Standard library only, no third-party dependencies. Go 1.22 or later.
+Version 0.4.0 (unreleased changes are listed in `CHANGELOG.md`). Standard library only, no third-party dependencies. Go 1.27.5 or later.
 
 ## Install
 

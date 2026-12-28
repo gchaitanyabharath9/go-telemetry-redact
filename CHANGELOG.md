@@ -6,6 +6,12 @@ uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Security
+
+- Go 1.27.5 or later is now required (`go.mod` and CI); before, Go 1.22 was
+  accepted. Older toolchains carry standard library vulnerabilities that
+  `govulncheck` reports as reachable from this module.
+
 ## [0.4.0] - 2026-12-26
 
 ### Added
