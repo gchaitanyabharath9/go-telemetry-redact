@@ -67,7 +67,10 @@ ok "mTLS client with a CA-signed certificate reaches the upstream"
 out=$(printf 'nocert\n' | timeout 15 openssl s_client -connect 127.0.0.1:18443 -CAfile ca.pem -quiet 2>/dev/null || true)
 grep -q 'echo:nocert' <<<"$out" && fail "client without certificate reached upstream"
 ok "client without a certificate is refused"
-docker logs gtr-e2e-relay 2>&1 | grep -q 'handshake_failed' || fail "no handshake_failed event logged"
+# The relay logs after the client has already given up, so wait for the line.
+logged() { docker logs gtr-e2e-relay 2>&1 | grep 'handshake_failed' >/dev/null; }
+for _ in $(seq 40); do logged && break; sleep 0.5; done
+logged || fail "no handshake_failed event logged"
 ok "relay logs handshake_failed for the refused client"
 docker stop -t 15 gtr-e2e-relay >/dev/null
 [ "$(docker inspect -f '{{.State.ExitCode}}' gtr-e2e-relay)" = 0 ] || { docker logs gtr-e2e-relay >&2; fail "relay did not exit 0 on SIGTERM"; }
