@@ -6,6 +6,12 @@ uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Security scan, 2026-12-29 (not released)
+
+- fix(security): address the 2026-12-28 scan findings (#32)
+- chore(deps): bump the github_actions group with 3 updates (#33)
+
+
 ### Security
 
 - Go 1.27.5 or later is now required (`go.mod` and CI); before, Go 1.22 was
