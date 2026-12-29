@@ -20,6 +20,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: stable
+          check-latest: true
       - name: gofmt
         run: |
           unformatted="$(gofmt -l .)"
@@ -35,19 +36,14 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
         # The go.mod version and the current stable release.
-        go: ['1.22', stable]
-        exclude:
-          # Go 1.22 (last release 1.22.12) builds test binaries that macOS 26's
-          # dyld refuses to load ("missing LC_UUID load command"). 1.22 is still
-          # tested on Linux and Windows; macOS is tested with current Go.
-          - os: macos-latest
-            go: '1.22'
+        go: ['1.27.5', stable]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: ${{ matrix.go }}
+          check-latest: true
       - name: go test -race
         shell: bash
         run: go test -race -count=1 ./...
@@ -59,6 +55,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: stable
+          check-latest: true
       - name: fuzz each target for 30s
         run: |
           go test -run '^$' -fuzz '^FuzzScrubSpan$' -fuzztime 30s ./pkg/otelscrub
@@ -72,6 +69,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: stable
+          check-latest: true
       - name: statement coverage (shown in the run summary)
         run: |
           go test -count=1 -coverprofile=cover.out ./...
@@ -85,5 +83,6 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: stable
+          check-latest: true
       - run: go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
       - run: govulncheck ./...
