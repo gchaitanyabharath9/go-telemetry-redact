@@ -162,6 +162,10 @@ Fuzz targets: `FuzzScrubSpan` (idempotence; known secrets never survive), `FuzzS
 
 See `CONTRIBUTING.md`. Security issues: see `SECURITY.md`.
 
+## Security
+
+Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md), which also records the latest security scan and its known open items.
+
 ## Licence
 
 Apache-2.0 (see `LICENSE`). © Chaitanya Bharath Gopu.
